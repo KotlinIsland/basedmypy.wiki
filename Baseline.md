@@ -13,7 +13,7 @@ def foo(a: list) -> None:
 
 All three lines here contain errors:
 ```
-> mypy test.py
+>mypy test.py
 test.py:1: error: Missing type parameters for generic type "list"  [type-arg]     
 test.py:2: error: Expression type contains "Any" (has type "List[Any]")  [dynamic]
 test.py:3: error: Expression type contains "Any" (has type "List[Any]")  [dynamic]
