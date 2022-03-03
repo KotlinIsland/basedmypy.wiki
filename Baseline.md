@@ -1,4 +1,4 @@
-Basedmypy supports a feature known as 'baselining' where a snapshot of a code base is taken and compared against on subsequent runs. This can be used to ease the gradual adoption of new checks and strictness options. It is not intended as a utility to replace `type: ignore` comments or to hide errors.
+Basedmypy support a feature know as 'baselining' where a snapshot of a code base is taken and compared against on subsequent runs. This can be used to ease the gradual adoption of new checks and strictness options. It is not intended as a utility to replace `type: ignore` comments or to hide errors.
 
 The baseline file should be committed with your project so that other people can utilize and update it.
 
@@ -49,11 +49,19 @@ Success: no issues found in 1 source file
 ```
 It has detected that all the errors have now been resoved and the baseline file is no longer required.
 
-
-## Commands
+If your project uses multiple mypy runs or configurations you can specify alternative baseline file locations for each:
+```
+>mypy --baseline-file .mypy/strict.json
+```
+## Command Line Options
 ### `--write-baseline`
 Run mypy and create/update the baseline file with the errors found.
 ### `--baseline-file`
-The path of the baseline file, default is `./.mypy/baseline.json`.
-### `--auto-baseline`
+The path of the baseline file to use. Default is `./.mypy/baseline.json`.
+
+You can specify `--baseline-file=` to indicate that no baseline should be used:
+```
+>mypy --baseline-file= test.py
+```
+### `--auto-baseline` (`--no-auto-baseline`)
 Enabled by default, this feature will update the baseline file automatically if there are no new errors encountered.
