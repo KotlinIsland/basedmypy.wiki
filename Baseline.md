@@ -1,4 +1,4 @@
-Basedmypy support a feature know as 'baselining' where a snapshot of a code base is taken and compared against on subsequent runs. This can be used to ease the gradual adoption of new checks and strictness options. It is not intended as a utility to replace `type: ignore` comments or to hide errors.
+Basedmypy supports a feature known as 'baselining' where a snapshot of a code base is taken and compared against on subsequent runs. This can be used to ease the gradual adoption of new checks and strictness options. It is not intended as a utility to replace `type: ignore` comments or to hide errors.
 
 The baseline file should be committed with your project so that other people can utilize and update it.
 
