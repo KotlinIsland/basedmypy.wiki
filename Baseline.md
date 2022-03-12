@@ -13,7 +13,7 @@ def foo(a: list) -> None:
 
 All three lines here contain errors:
 ```
->mypy test.py
+> mypy test.py
 test.py:1: error: Missing type parameters for generic type "list"  [type-arg]     
 test.py:2: error: Expression type contains "Any" (has type "List[Any]")  [dynamic]
 test.py:3: error: Expression type contains "Any" (has type "List[Any]")  [dynamic]
@@ -22,7 +22,7 @@ Found 3 errors in 1 file (checked 1 source file)
 
 We can write these errors to a baseline file:
 ```
->mypy --write-baseline test.py
+> mypy --write-baseline test.py
 test.py:1: error: Missing type parameters for generic type "list"  [type-arg]     
 test.py:2: error: Expression type contains "Any" (has type "List[Any]")  [dynamic]
 test.py:3: error: Expression type contains "Any" (has type "List[Any]")  [dynamic]
@@ -32,7 +32,7 @@ Baseline successfully written to .mypy/baseline.json
 
 Now when we run mypy again we will not receive any errors:
 ```
->mypy test.py
+> mypy test.py
 Success: no issues found in 1 source file
 ```
 If we modify the source code to have the correct full-form type annotation:
@@ -43,7 +43,7 @@ def foo(a: list[str]) -> None:
 ```
 And run mypy again:
 ```
->mypy test.py
+> mypy test.py
 No errors, baseline file removed
 Success: no issues found in 1 source file
 ```
@@ -51,7 +51,7 @@ It has detected that all the errors have now been resoved and the baseline file 
 
 If your project uses multiple mypy runs or configurations you can specify alternative baseline file locations for each:
 ```
->mypy --baseline-file .mypy/strict.json
+> mypy --baseline-file .mypy/strict.json
 ```
 ## Command Line Options
 ### `--write-baseline`
@@ -61,7 +61,12 @@ The path of the baseline file to use. Default is `./.mypy/baseline.json`.
 
 You can specify `--baseline-file=` to indicate that no baseline should be used:
 ```
->mypy --baseline-file= test.py
+> mypy --baseline-file= test.py
 ```
 ### `--auto-baseline` (`--no-auto-baseline`)
 Enabled by default, this feature will update the baseline file automatically if there are no new errors encountered.
+### `--baseline-format`
+Defaults to the format of the current version, this will set mypy to expect and be compatible with older versions of baseline files.
+
+## Note on `--legacy`
+Baseline functionality is not affected by the `--legacy` flag.
