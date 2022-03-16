@@ -1,5 +1,5 @@
 # `--legacy`
-Alters the configuration of basedmypy to be much more similar to mypy, it is not completely compatible though, and baseline functionality is still active.
+Alters the configuration of basedmypy to be much more similar to mypy, it is not completely compatible though, and baseline functionality is still active.\
 To disable the baseline, invoke basedmypy specifying the baseline file as an empty string: `mypy --baseline-file= src`
 
 # `--default-return`
