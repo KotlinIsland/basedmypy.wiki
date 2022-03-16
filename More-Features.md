@@ -18,3 +18,6 @@ It is recommended to only apply this option in the specific modules that will us
 module = ["mypackage.*"]
 default_return = true
 ```
+
+# `--nonlocal-partial-types`
+The `--local-partial-types` flag in mypy is confusing, so in basedmypy it's removed in favor of the inverse `--nonlocal-partial-types`
