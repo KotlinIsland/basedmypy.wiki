@@ -41,7 +41,6 @@ if sys.platform != "linux":
 ```
 ```
 > mypy .
-main.py:4: error: Unused "type: ignore" comment
 Success: no issues found in 1 source file
 ```
 
