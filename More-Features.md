@@ -2,7 +2,7 @@
 Alters the configuration of basedmypy to be much more similar to mypy, it is not completely compatible though, and baseline functionality is still active.\
 To disable the baseline, invoke basedmypy specifying the baseline file as an empty string: `mypy --baseline-file= src`
 
-# Default Return Type of None (`default_return`)
+# Default Return Type of `None` (`default_return`)
 Causes an unannotated return type to be inferred as `None`. 
 
 ```py
@@ -17,6 +17,13 @@ It is recommended to only apply this option in the specific modules that will us
 [[tool.mypy-overrides]]
 module = ["mypackage.*"]
 default_return = true
+```
+
+This plays conservatively with `allow_untyped_defs` and `allow_incomplete_defs`
+```py
+# mypy: default-return allow-incomplete-defs allow-untyped-defs
+def foo(a, b): ... # def(Any, Any) -> Any
+def bar(a: int, b): ... # def(int, Any) -> None
 ```
 
 # Ignore Unused Ignores (`type: ignore[X, unused-ignore]`)
