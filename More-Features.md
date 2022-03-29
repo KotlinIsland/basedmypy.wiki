@@ -22,8 +22,9 @@ default_return = true
 This plays conservatively with `allow_untyped_defs` and `allow_incomplete_defs`
 ```py
 # mypy: default-return, allow-incomplete-defs, allow-untyped-defs
-def foo(a, b): ... # def(Any, Any) -> Any
-def bar(a: int, b): ... # def(int, Any) -> None
+def foo(): ... # def() -> Any
+def bar(a, b): ... # def(Any, Any) -> Any
+def foo(a: int, b): ... # def(int, Any) -> None
 ```
 
 # Ignore Unused Ignores (`type: ignore[X, unused-ignore]`)
