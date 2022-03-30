@@ -1,5 +1,5 @@
 # Legacy Mode (`--legacy`)
-Alters the configuration of basedmypy to be much more similar to mypy, it is not completely compatible though, and baseline functionality is still active.\
+By default basedmypy is as strict as possible with all inspection options enabled. If you desire mypy's selection of strictness you can use the config option `--legacy`. While this sets the config to maytch mypy, functionality is not identical, and baseline functionality is still active.\
 To disable the baseline, invoke basedmypy specifying the baseline file as an empty string: `mypy --baseline-file= src`
 
 # Default Return Type of `None` (`default_return`)
