@@ -63,7 +63,8 @@ You can specify `--baseline-file=` to indicate that no baseline should be used:
 ```
 > mypy --baseline-file= test.py
 ```
-### `--auto-baseline` (`--no-auto-baseline`)
+### `--auto-baseline`
+###### Inverse: `--no-auto-baseline`
 Enabled by default, this feature will update the baseline file automatically if there are no new errors encountered.
 ### `--baseline-format`
 Defaults to the format of the current version, this will set mypy to expect and be compatible with older versions of baseline files.
