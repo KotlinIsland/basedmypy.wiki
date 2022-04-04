@@ -1,3 +1,6 @@
+# Strict Defaults
+Basedmypy has all strictness options enabled by default. This can often be a little overwhelming, and the baseline functionality can help alleviate this. For a good compromise of safety and easy of use we can recommend setting `allow_any_expr`.
+
 # Legacy Mode (`--legacy`)
 By default basedmypy is as strict as possible with all inspection options enabled. If you desire mypy's selection of strictness you can use the config option `--legacy`. While this sets the configuration options to match mypys, functionality is not identical, see the [changelog](https://github.com/KotlinIsland/basedmypy/blob/master/CHANGELOG.md) for a comprehensive list. Baseline functionality is still active in legacy mode.\
 To disable the baseline, invoke basedmypy specifying the baseline file as an empty string: `mypy --baseline-file= src`
