@@ -57,3 +57,6 @@ Success: no issues found in 1 source file
 
 # Nonlocal Partial Types (`--nonlocal-partial-types`)
 The `--local-partial-types` flag in mypy is confusing, so in basedmypy it's removed in favor of the inverse `--nonlocal-partial-types`
+
+# `ignore_any_from_errors`
+Often times, a small error can cause hundreds of errors, this feature helps to surface only `Any` expressions that aren't from errors.
