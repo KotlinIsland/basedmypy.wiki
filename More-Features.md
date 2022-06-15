@@ -92,13 +92,17 @@ new in 1.4
 ```py
 a: Untyped
 
-a = 1  # error usage of untyped name
-b = a  # error usage of untyped name 
+a = 1  # error: usage of untyped name
+b = a  # error: usage of untyped name 
 ```
 
 Basedmypy can now detect usage of partially typed functions:
 ```py
-def foo(a=1, b): ...  # inferred as def (a: int = ..., b: Untyped)
+def foo(a, b=1): ...  # inferred as def (a: Untyped, b: int = ...)
+def bar(a: int, b): ...  # inferred as def (a: int, b: Untyped)
+
+foo(1, 2)  # error: call to incomplete function
+foo(1, 2)  # error: call to incomplete function
 ```
 
 new in 1.4
