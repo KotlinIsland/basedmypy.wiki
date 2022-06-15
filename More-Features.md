@@ -60,3 +60,45 @@ The `--local-partial-types` flag in mypy is confusing, so in basedmypy it's remo
 
 # `ignore_any_from_errors`
 Often times, a small error can cause hundreds of errors, this feature helps to surface only `Any` expressions that aren't from errors.
+
+new in 1.4
+
+# Infer function types
+Basedmypy can infer function parameter types from default values:
+```py
+def foo(a=1): ...
+reveal_type(foo)  # def (a: int = 1)
+```
+And property types from the getter:
+```py
+class A:
+    @property
+    def foo(self) -> int: ...
+    @foo.setter
+    def foo(self, value): ...  # no need for annotations
+```
+
+Overload implementations from the parts:
+```py
+@overload
+def foo(a: int) -> int: ...
+@overload
+def foo(a: str) -> str: ...
+def foo(a): ... # inferred type is (a: int | str) -> int | str
+```
+new in 1.4
+# `basedtyping.Untyped` and `no-untyped-usage`
+`Untyped` is a specialized form of `Any` that can he helpful when gradually adopting type annotations:
+```py
+a: Untyped
+
+a = 1  # error usage of untyped name
+b = a  # error usage of untyped name 
+```
+
+Basedmypy can now detect usage of partially typed functions:
+```py
+def foo(a=1, b): ...  # inferred as def (a: int = ..., b: Untyped)
+```
+
+new in 1.4
