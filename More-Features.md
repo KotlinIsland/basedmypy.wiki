@@ -106,3 +106,9 @@ foo(1, 2)  # error: call to incomplete function
 ```
 
 new in 1.4
+
+# `incomplete-is-typed`
+A flag that assists with `no-untyped-call` to partial functions, it indicates that a partially typed function should be regarded as fully typed.
+This flag is different to most other options in that it applies to where the function is defined, not where it is called from.
+
+new in 1.4
