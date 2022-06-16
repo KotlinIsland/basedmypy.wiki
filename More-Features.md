@@ -64,7 +64,7 @@ Often times, a small error can cause hundreds of errors, this feature helps to s
 new in 1.4
 
 # Infer function types
-Basedmypy can infer function parameter types from default values:
+Basedmypy can infer function parameter types from default values (restricted to literal expressions for now):
 ```py
 def foo(a=1): ...
 reveal_type(foo)  # def (a: int = 1)
