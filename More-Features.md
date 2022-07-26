@@ -112,3 +112,19 @@ A flag that assists with `no-untyped-call` to partial functions, it indicates th
 This flag is different to most other options in that it applies to where the function is defined, not where it is called from.
 
 new in 1.4
+
+# Bare Literals (`bare-literals`)
+With this feature it is legal to use a literal int, bool or Enum in a type position when it is safe to do so. This safety is determined by whether `__future__.annotations` is active, if the file is a stub, if the literal is used in a type operation, and if the literal is used in an expression position(`TypeVar` etc)
+```py
+a: 1  # valid
+b: 1 | 2  # invalid
+
+from __future__ import annotations
+c: 1 | 2  # valid
+D = TypeVar("D", 1, 2)  # invalid
+```
+```py
+# test.pyi
+D = TypeVar("C", 1, 2)  # valid
+```
+new in 1.5
